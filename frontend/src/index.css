@@ -1,0 +1,289 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+/* ── PRALAY Design System ──────────────────────────────────────────────────── */
+@theme {
+  /* Colors */
+  --color-pralay-950: #020409;
+  --color-pralay-900: #040d1a;
+  --color-pralay-800: #071428;
+  --color-pralay-700: #0a1d3d;
+  --color-pralay-600: #0f2a5c;
+  --color-pralay-500: #153a80;
+  --color-pralay-400: #1d4ea6;
+  --color-pralay-300: #3b6dc4;
+  --color-pralay-200: #6a96e0;
+  --color-pralay-100: #a8c3f0;
+  --color-pralay-50: #dce9fb;
+
+  --color-alert-critical: #ef4444;
+  --color-alert-high: #f97316;
+  --color-alert-elevated: #eab308;
+  --color-alert-moderate: #22c55e;
+  --color-alert-low: #3b82f6;
+
+  --color-flood: #2563eb;
+  --color-landslide: #92400e;
+  --color-rainfall: #7c3aed;
+  --color-river: #0891b2;
+
+  /* Typography */
+  --font-sans: 'Inter', 'system-ui', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+  --font-display: 'Outfit', 'Inter', sans-serif;
+  --font-poppins: 'Poppins', 'Inter', sans-serif;
+
+  /* Shadows */
+  --shadow-glow-blue: 0 0 20px rgba(59, 109, 196, 0.3);
+  --shadow-glow-red: 0 0 20px rgba(239, 68, 68, 0.3);
+  --shadow-glow-amber: 0 0 20px rgba(234, 179, 8, 0.3);
+}
+
+/* ── Base Styles ──────────────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #020409;
+  color: #e2e8f0;
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* ── Scrollbar ────────────────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #040d1a;
+}
+::-webkit-scrollbar-thumb {
+  background: #153a80;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #1d4ea6;
+}
+
+/* ── Glass Card ───────────────────────────────────────────────────────────── */
+.glass-card {
+  background: rgba(7, 20, 40, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(59, 109, 196, 0.15);
+  border-radius: 12px;
+}
+
+.glass-card-hover {
+  transition: all 0.2s ease;
+}
+.glass-card-hover:hover {
+  background: rgba(7, 20, 40, 0.85);
+  border-color: rgba(59, 109, 196, 0.35);
+  box-shadow: 0 0 24px rgba(59, 109, 196, 0.15);
+  transform: translateY(-1px);
+}
+
+/* ── Risk Level Colors ────────────────────────────────────────────────────── */
+.risk-critical { color: #ef4444; }
+.risk-high { color: #f97316; }
+.risk-elevated { color: #eab308; }
+.risk-moderate { color: #22c55e; }
+.risk-low { color: #3b82f6; }
+
+.bg-risk-critical { background: rgba(239, 68, 68, 0.15); border-color: rgba(239, 68, 68, 0.3); }
+.bg-risk-high { background: rgba(249, 115, 22, 0.15); border-color: rgba(249, 115, 22, 0.3); }
+.bg-risk-elevated { background: rgba(234, 179, 8, 0.15); border-color: rgba(234, 179, 8, 0.3); }
+.bg-risk-moderate { background: rgba(34, 197, 94, 0.15); border-color: rgba(34, 197, 94, 0.3); }
+.bg-risk-low { background: rgba(59, 130, 246, 0.15); border-color: rgba(59, 130, 246, 0.3); }
+
+/* ── Data Source Badge ────────────────────────────────────────────────────── */
+.badge-demo {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  background: rgba(234, 179, 8, 0.1);
+  color: #eab308;
+  border: 1px solid rgba(234, 179, 8, 0.3);
+}
+.badge-live {
+  background: rgba(34, 197, 94, 0.1);
+  color: #22c55e;
+  border: 1px solid rgba(34, 197, 94, 0.3);
+}
+.badge-simulated {
+  background: rgba(168, 85, 247, 0.1);
+  color: #a855f7;
+  border: 1px solid rgba(168, 85, 247, 0.3);
+}
+
+/* ── Animated Pulse ───────────────────────────────────────────────────────── */
+@keyframes pulse-ring {
+  0% { transform: scale(0.8); opacity: 1; }
+  100% { transform: scale(2); opacity: 0; }
+}
+
+.pulse-ring::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: inherit;
+  border: 2px solid currentColor;
+  animation: pulse-ring 1.5s ease-out infinite;
+}
+
+/* ── Gradient Text ────────────────────────────────────────────────────────── */
+.gradient-text {
+  background: linear-gradient(135deg, #6a96e0 0%, #a8c3f0 50%, #6a96e0 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Risk Score Gauge ─────────────────────────────────────────────────────── */
+.risk-gauge {
+  position: relative;
+}
+
+/* ── Map ──────────────────────────────────────────────────────────────────── */
+.leaflet-container {
+  background: #020914;
+  font-family: 'Inter', sans-serif;
+}
+
+.leaflet-popup-content-wrapper {
+  background: rgba(4, 13, 26, 0.95) !important;
+  color: #e2e8f0 !important;
+  border: 1px solid rgba(59, 109, 196, 0.4) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.5) !important;
+  backdrop-filter: blur(12px) !important;
+}
+
+.leaflet-popup-tip {
+  background: rgba(4, 13, 26, 0.95) !important;
+}
+
+.leaflet-popup-close-button {
+  color: #94a3b8 !important;
+  padding: 6px !important;
+}
+
+.leaflet-popup-close-button:hover {
+  color: #ffffff !important;
+}
+
+.leaflet-tooltip-dark {
+  background: rgba(4, 13, 26, 0.92) !important;
+  color: #e2e8f0 !important;
+  border: 1px solid rgba(59, 109, 196, 0.4) !important;
+  border-radius: 8px !important;
+  padding: 6px 10px !important;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5) !important;
+  font-family: inherit !important;
+}
+
+.leaflet-tooltip-top:before {
+  border-top-color: rgba(4, 13, 26, 0.92) !important;
+}
+
+.leaflet-tooltip-bottom:before {
+  border-bottom-color: rgba(4, 13, 26, 0.92) !important;
+}
+
+.leaflet-bar {
+  border: 1px solid rgba(59, 109, 196, 0.3) !important;
+  border-radius: 8px !important;
+  overflow: hidden;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5) !important;
+}
+
+.leaflet-bar a {
+  background-color: rgba(7, 20, 40, 0.9) !important;
+  color: #94a3b8 !important;
+  border-bottom: 1px solid rgba(59, 109, 196, 0.2) !important;
+}
+
+.leaflet-bar a:hover {
+  background-color: rgba(21, 58, 128, 0.9) !important;
+  color: #ffffff !important;
+}
+
+/* ── Animations ───────────────────────────────────────────────────────────── */
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in-up {
+  animation: fade-in-up 0.4s ease-out forwards;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, #071428 25%, #0a1d3d 50%, #071428 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 6px;
+}
+
+/* ── Terrain Background ───────────────────────────────────────────────────── */
+.terrain-bg {
+  background-image:
+    radial-gradient(ellipse at 20% 80%, rgba(21, 58, 128, 0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(29, 78, 166, 0.10) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 50%, rgba(4, 13, 26, 0.8) 0%, transparent 100%);
+}
+
+/* ── Mission Control Grid ─────────────────────────────────────────────────── */
+.mc-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+/* ── Number Counter Animation ─────────────────────────────────────────────── */
+@keyframes count-up {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Government portal palette helpers */
+.gov-navy { color: #102A43; }
+.bg-gov-navy { background-color: #102A43; }
+.bg-gov-blue { background-color: #174A7E; }
+.bg-gov-red { background-color: #D62828; }
+.bg-gov-orange { background-color: #F77F00; }
+.bg-gov-grey { background-color: #F3F6F9; }
+.text-gov-dark { color: #243B53; }
+.border-gov { border-color: rgba(16, 42, 67, 0.12); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
